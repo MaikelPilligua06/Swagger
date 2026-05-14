@@ -55,7 +55,7 @@ class PersonajesController extends Controller
         return response()->json(['message' => 'Personaje no encontrado'], 200);
     }
     public function filtroEspecie(Request $request){
-        $query = Personajes::query();
+        $query = Personajes::orderBy('nombre');
         if ($request->filled('especie')) {
             $query->where('especie', 'like', '%' . $request->especie . '%');
         }
