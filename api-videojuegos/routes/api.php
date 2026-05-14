@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\VideojuegosController;
 use App\Http\Controllers\Api\EmpresaController;
 use App\Http\Controllers\Api\CategoriesController;
+use App\Http\Controllers\Api\PersonajesController;
 use Illuminate\Support\Facades\Route;
 
 // Llistar tots
@@ -75,3 +76,22 @@ Route::delete('/categorias/{id}', [CategoriesController::class, 'destroy']);
 
 Route::patch('/categorias/{id}/assignar-empresa', [CategoriesController::class, 'assignarAutor']);
 
+
+
+
+// Llistar tots
+Route::get('/personajes', [PersonajesController::class, 'index']);
+
+// Obtenir-ne un de sol
+Route::get('/personajes/{id}', [PersonajesController::class, 'show']);
+
+// Crear-ne un de nou
+Route::post('/personajes', [PersonajesController::class, 'store']);
+
+// Actualitzar un existent
+Route::put('/personajes/{id}', [PersonajesController::class, 'update']);
+
+// Eliminar un registre
+Route::delete('/personajes/{id}', [PersonajesController::class, 'destroy']);
+
+Route::PATCH('/personajes/filtro', [PersonajesController::class, 'filtroEspecie']);

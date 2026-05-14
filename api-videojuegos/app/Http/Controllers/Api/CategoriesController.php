@@ -8,11 +8,13 @@ use Illuminate\Http\Request;
 
 class CategoriesController extends Controller
 {
-    public function index() {
+    public function index()
+    {
         return response()->json(Categories::all(), 200);
     }
 
-    public function store(Request $request) {
+    public function store(Request $request)
+    {
         $request->validate([
             'categoria' => 'required|string|max:255'
         ]);
@@ -20,7 +22,8 @@ class CategoriesController extends Controller
         return response()->json($categoria, 201);
     }
 
-    public function show($id) {
+    public function show($id)
+    {
         $categoria = Categories::find($id);
         if (!$categoria) {
             return response()->json(['message' => 'Categoria no encontrada'], 404);
@@ -28,7 +31,8 @@ class CategoriesController extends Controller
         return response()->json($categoria, 200);
     }
 
-    public function update(Request $request, $id) {
+    public function update(Request $request, $id)
+    {
         // Buscar y comprobar que existe
         $categoria = Categories::find($id);
         // Validar datos
@@ -40,7 +44,8 @@ class CategoriesController extends Controller
         return response()->json($categoria, 200);
     }
 
-    public function destroy($id) {
+    public function destroy($id)
+    {
         $categoria = Categories::find($id);
         $categoria->delete();
         return response()->json(['message' => 'Categoria no encontrada'], 200);
